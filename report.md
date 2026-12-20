@@ -7,7 +7,7 @@
 - `initialize`:
 
   ```bash
-  curl -i -X POST [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  curl -i -X POST http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl-client","version":"1.0"}}}'
@@ -26,7 +26,7 @@
 - `notifications/initialized`:
 
   ```bash
-  curl -i -X POST [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  curl -i -X POST http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "MCP-Protocol-Version: 2025-11-25" \
@@ -44,7 +44,7 @@
 - `tools/list`:
 
   ```bash
-  curl -i -X POST [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  curl -i -X POST http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "MCP-Protocol-Version: 2025-11-25" \
@@ -64,7 +64,7 @@
 - `tools/call`:
 
   ```bash
-  curl -i -X POST [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  curl -i -X POST http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "MCP-Protocol-Version: 2025-11-25" \
@@ -88,13 +88,21 @@
 ### Запуск тестов
 
 ```text
-<ВСТАВЬ СЮДА ВЫВОД: .venv/bin/python -m unittest discover -s tests -v>
+test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
+test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
+test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
+test_ping (test_ping.PingTests.test_ping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
 ```
 
 ### Локальный `tools/list`
 
 ```bash
-curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+curl -i http://127.0.0.1:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-11-25" \
@@ -114,7 +122,7 @@ content-length: 767
 ### Вызов `lookup_club_room` для `orbit`
 
 ```bash
-curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+curl -i http://127.0.0.1:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-11-25" \
@@ -134,7 +142,7 @@ content-length: 135
 ### Вызов `lookup_club_room` для `ORBIT`
 
 ```bash
-curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+curl -i http://127.0.0.1:8000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-11-25" \
@@ -167,7 +175,7 @@ content-length: 175
   CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS                      NAMES
   60b09e94f910   clubs     "python server.py --…"   6 seconds ago   Up 5 seconds   127.0.0.1:8000->8000/tcp   clubs
 
-  ubuntu@hw4-l6-vm:~/starter$ curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  ubuntu@hw4-l6-vm:~/starter$ curl -i http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"vm","version":"0.1"}}}'
@@ -179,7 +187,7 @@ content-length: 175
 
   {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}
 
-  ubuntu@hw4-l6-vm:~/starter$ curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  ubuntu@hw4-l6-vm:~/starter$ curl -i http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "MCP-Protocol-Version: 2025-11-25" \
@@ -190,7 +198,7 @@ content-length: 175
   content-type: application/json
   content-length: 0
 
-  ubuntu@hw4-l6-vm:~/starter$ curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  ubuntu@hw4-l6-vm:~/starter$ curl -i http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "MCP-Protocol-Version: 2025-11-25" \
@@ -203,7 +211,7 @@ content-length: 175
 
   {"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
 
-  ubuntu@hw4-l6-vm:~/starter$ curl -i [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp) \
+  ubuntu@hw4-l6-vm:~/starter$ curl -i http://127.0.0.1:8000/mcp \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "MCP-Protocol-Version: 2025-11-25" \
